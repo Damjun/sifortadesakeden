@@ -1,0 +1,38 @@
+[
+    {
+        "username": "admin",
+        "email": "admin@siforta.local",
+        "password": "$2y$10$iIXZhQ5PNV6hEC0BtlRfpeZe7UemdlhFccNz6AE9idkSBufGLknna",
+        "created_at": "2026-05-22T00:49:19-04:00"
+    },
+    {
+        "username": "damar",
+        "email": "damarasjunaidi@gmail.com",
+        "password": "$2y$10$owqrFXXi.ErVkRvXNEvJEu8UyDiwW6e7lreYbu7472BxKodYDljbS",
+        "created_at": "2026-05-22T00:51:42-04:00"
+    },
+    {
+        "username": "Nafsika",
+        "email": "akunkuliahptrp@gmail.com",
+        "password": "$2y$10$rVXa4dDiY9v0hhQLJfM8wOrlAzvbggOsy1/jy5pHj.fW3QO.dZTPG",
+        "created_at": "2026-05-22T00:53:29-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "email": "secondanggga@gmail.com",
+        "password": "$2y$10$abfHWnsghzx.V/3GPJ5X8u9FhF97EI/fr2Cq7uOvjrxSVUkWDA912",
+        "created_at": "2026-05-22T05:42:23-04:00"
+    },
+    {
+        "username": "novakusumahandayani",
+        "email": "novakusumahandayani18@gmail.com",
+        "password": "$2y$10$kKcJG1.Tyi/LvV.eRbkbNuesYUD3LXJ4mQYlOqjKsL5wxo0Q1jcU2",
+        "created_at": "2026-05-23T23:18:03-04:00"
+    },
+    {
+        "username": "miladiadwihk",
+        "email": "m31425261@gmail.com",
+        "password": "$2y$10$ba7/p76d3.Am7keN4PrXYunjOngrxXvfqg3oZ/2NMM.sNSSCvdnv6",
+        "created_at": "2026-05-24T00:29:23-04:00"
+    }
+]

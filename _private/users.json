@@ -1,0 +1,86 @@
+[
+    {
+        "username": "admin",
+        "email": "admin@siforta.local",
+        "password": "$2y$10$.Him4L7MJESkkWGPtkA0VORPM4Ohp7A.0otWioldbOdr3v2pBC0iK",
+        "role": "admin",
+        "created_at": "2026-05-24T03:34:12-04:00"
+    },
+    {
+        "username": "pejabat",
+        "email": "pejabat@siforta.local",
+        "password": "$2y$10$t5UuuGjcwJmTrKWx6eoOVuHMLbHwU7Sy8zl4BRVFTs1fRLSBBMVae",
+        "role": "pejabat",
+        "created_at": "2026-05-24T03:34:12-04:00"
+    },
+    {
+        "username": "mahasiswa",
+        "email": "mahasiswa@gmail.com",
+        "password": "$2y$10$3uTc37iNakyHajNECXrEFuCx1XzkyeLEuHrvrMRJHo6gCMOCzaN8y",
+        "role": "mahasiswa",
+        "created_at": "2026-05-24T03:34:12-04:00"
+    },
+    {
+        "username": "masyarakat",
+        "email": "masyarakat@gmail.com",
+        "password": "$2y$10$URODgoxEVPsQwnHfGPfGFO4or1SpzrdeteB/nCumw1ZoMcnhNFnuC",
+        "role": "masyarakat",
+        "created_at": "2026-05-24T03:34:12-04:00"
+    },
+    {
+        "username": "damar",
+        "email": "damarasjunaidi@gmail.com",
+        "password": "$2y$10$G0E8AtJQEmSZQnhlFfDaj.Je1ORVJeyHQUIi02s2Q.nSJY4ZDVJJO",
+        "role": "mahasiswa",
+        "created_at": "2026-05-24T14:06:06-04:00"
+    },
+    {
+        "username": "gabyy_",
+        "email": "gabriellaanastasya01@gmail.com",
+        "password": "$2y$10$v2J285WfZT7tT.9UBQUeReEzE3wujtBnGn7kY24LzujvlbI9A5oiu",
+        "role": "mahasiswa",
+        "created_at": "2026-05-24T22:48:17-04:00"
+    },
+    {
+        "username": "novakusumahandayani",
+        "email": "novakusumahandayani18@gmail.com",
+        "password": "$2y$10$W8S8NGUfbkEwKqvQ4pVM9.Jh.QYbwksoDmm5sP7aTwTARt/e7KmO2",
+        "role": "mahasiswa",
+        "created_at": "2026-05-25T06:07:48-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "email": "secondanggga@gmail.com",
+        "password": "$2y$10$xxecHzmkPfDC2Y2.8sX1veRpQjhS8LWcv9aw0HsiQxNKK.Q.r3Ety",
+        "role": "mahasiswa",
+        "created_at": "2026-05-28T01:09:03-04:00"
+    },
+    {
+        "username": "Nafsika",
+        "email": "akunkuliahptrp@gmail.com",
+        "password": "$2y$10$aXkhTtH0QItcgWpGCgD1rOJ80Y3zlotUlwppGAJ0pJTmkI9Jh11aO",
+        "role": "mahasiswa",
+        "created_at": "2026-05-28T22:58:42-04:00"
+    },
+    {
+        "username": "damar123",
+        "email": "damarasjunaidi18@gmail.com",
+        "password": "$2y$10$hGiEkPWAYWVnvwI3OQTXLu3swwBczuQhsJ0jcrUPpQqQLpQwFsfQ.",
+        "role": "mahasiswa",
+        "created_at": "2026-05-29T02:01:38-04:00"
+    },
+    {
+        "username": "Journeydisini",
+        "email": "journeypdan@gmail.com",
+        "password": "$2y$10$odnDUkeYSfYpYnCY6Q1PWOQPZv..vXvSdkqCInZzH7z9KBM7vVWuy",
+        "role": "mahasiswa",
+        "created_at": "2026-06-01T02:20:57-04:00"
+    },
+    {
+        "username": "juna28",
+        "email": "damarasjunaidi18@gmail.com",
+        "password": "$2y$10$tapsrpf5ehOctRnd5MNR2OrHscflK.xqZyBNtI.2p6.gmemg08bqq",
+        "role": "admin",
+        "created_at": "2026-06-01T03:19:50-04:00"
+    }
+]

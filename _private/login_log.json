@@ -1,0 +1,498 @@
+[
+    {
+        "username": "damar",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T03:39:11-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T03:39:23-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T03:40:15-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T03:40:47-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T13:37:07-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T13:52:29-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:05:39-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:06:06-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "719992e781566953e85fefdd190b405c5b0f221f79d840f51c38696d700390ac",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:35:45-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "719992e781566953e85fefdd190b405c5b0f221f79d840f51c38696d700390ac",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:35:51-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "719992e781566953e85fefdd190b405c5b0f221f79d840f51c38696d700390ac",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:35:59-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "719992e781566953e85fefdd190b405c5b0f221f79d840f51c38696d700390ac",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:36:09-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "719992e781566953e85fefdd190b405c5b0f221f79d840f51c38696d700390ac",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:36:24-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "510cb39d6b7405ed02002eb1ad417021446a51365227531b3652e5d90e9fbf33",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T14:53:12-04:00"
+    },
+    {
+        "username": "admin",
+        "role": "admin",
+        "status": "success",
+        "ip_hash": "f7f19b0761697e814382e2261cf3e60a36e91f9fda187b19a70c3fb0675dcd8a",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T16:43:57-04:00"
+    },
+    {
+        "username": "nafsika01.an@gmail.com",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "71c5ce6850fd1678434d394c8bbc5ddaca2cab2039fc1f675bafe04f8a892f39",
+        "user_agent_hash": "dfbf9b69989b174114af9f7eddb85affc1b2915f4a08573a269c4a774f96034c",
+        "created_at": "2026-05-24T17:35:02-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "71c5ce6850fd1678434d394c8bbc5ddaca2cab2039fc1f675bafe04f8a892f39",
+        "user_agent_hash": "dfbf9b69989b174114af9f7eddb85affc1b2915f4a08573a269c4a774f96034c",
+        "created_at": "2026-05-24T17:36:31-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "94cf4268983c309deb06c95ea3c3913d75ca89ea1db53576bf0e0d8ecaeefe4b",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-24T17:39:19-04:00"
+    },
+    {
+        "username": "gabriella01",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "d2e3298f85ff0748adcfcd5ad09757390da96159a03db2d9fbee54add6b10ca6",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-24T22:46:58-04:00"
+    },
+    {
+        "username": "gabyy_",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "d2e3298f85ff0748adcfcd5ad09757390da96159a03db2d9fbee54add6b10ca6",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-24T22:48:17-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "20e89dbff052614a3c983800d221c63622ed9d4c6fdc59faa33104939524ddfd",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-25T01:56:53-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "d91a5512f704db20bb264f5fbee994198dfaf1c9f836dc54591bcdd83c991e20",
+        "user_agent_hash": "ef78bc17265d32e6c02d6cc23189e096909db7f5084bb8d0fe20ac7585d8c803",
+        "created_at": "2026-05-25T05:50:13-04:00"
+    },
+    {
+        "username": "novakusumahandayani",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "5e5978adceedaf2d916c1b913c49afb8535e48976d060bf9bff94527e4716e7d",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-25T06:07:48-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "20e89dbff052614a3c983800d221c63622ed9d4c6fdc59faa33104939524ddfd",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-25T06:58:18-04:00"
+    },
+    {
+        "username": "admin",
+        "role": "admin",
+        "status": "success",
+        "ip_hash": "746b65c660b2d9a5aefaf110a9de33d138f47bfff73d1a7a091e1254fb570370",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-25T07:00:17-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "b87a7fbf3ab73ceee521eac9a6c6bbf1170ef943852b3a8cde1f247829072aeb",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-25T10:40:20-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "a8a384281ae9da5d050516416b9356a1546862e877be2feab114f0a123cb5459",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T00:01:59-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "a8a384281ae9da5d050516416b9356a1546862e877be2feab114f0a123cb5459",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T00:02:38-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "a8a384281ae9da5d050516416b9356a1546862e877be2feab114f0a123cb5459",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T01:09:03-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "04fa42e2f79d7ce59b04eb8382bcbc6ee0e2d75db047be5e1ba2c06d048d775e",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T15:57:54-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "c55713b2f94375fcd18fd5a5f1176b25dc44a5f5a63e709122fcd0e5bda3e62d",
+        "user_agent_hash": "ef705e4b52680b23b68d1b62e95d7197a572ebe729ed0fdcd99cf73181f9b216",
+        "created_at": "2026-05-28T22:56:22-04:00"
+    },
+    {
+        "username": "akunkuliahptrp@gmail.com",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "522c1acca7a238eb926a94c220a885101f9e97d4d80e1dc405c647055f6ebffc",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-28T22:58:10-04:00"
+    },
+    {
+        "username": "Nafsika",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "522c1acca7a238eb926a94c220a885101f9e97d4d80e1dc405c647055f6ebffc",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-05-28T22:58:42-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "b3dfa5d80c7b0b0ab4a77dad00f619ee81fdfda33edb5b6d6536bd843df80647",
+        "user_agent_hash": "a087f1597f9d1dfb8f8fa2767edc903986bc20b7bc98cd372def072181ae1400",
+        "created_at": "2026-05-28T22:58:44-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T23:04:37-04:00"
+    },
+    {
+        "username": "admin",
+        "role": "admin",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-28T23:07:48-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-29T02:01:38-04:00"
+    },
+    {
+        "username": "instansi",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-30T15:39:47-04:00"
+    },
+    {
+        "username": "instansi",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-30T15:40:02-04:00"
+    },
+    {
+        "username": "instansi",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-30T15:41:15-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-30T15:41:22-04:00"
+    },
+    {
+        "username": "damar",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-31T00:02:53-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-31T10:38:51-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-31T11:28:21-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-31T13:12:23-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-05-31T23:02:38-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "daba927be38b329e8051d567bba236d0e783f50ced67ffdd3d73b530535817cb",
+        "user_agent_hash": "36709a46e19405c3706894c673dbb5b2b55893ebfc03ce488a370fab29ef487a",
+        "created_at": "2026-06-01T01:20:00-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T01:24:53-04:00"
+    },
+    {
+        "username": "Journeydisini",
+        "role": "mahasiswa",
+        "status": "register_success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T02:20:57-04:00"
+    },
+    {
+        "username": "damar123",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T02:24:24-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T02:45:18-04:00"
+    },
+    {
+        "username": "juna28",
+        "role": "admin",
+        "status": "register_success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T03:19:50-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "9091874c97c3aaf85034b40b2b152f585573735a6b55b5c606ef1136c7da8985",
+        "user_agent_hash": "ef78bc17265d32e6c02d6cc23189e096909db7f5084bb8d0fe20ac7585d8c803",
+        "created_at": "2026-06-01T03:25:21-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T03:27:55-04:00"
+    },
+    {
+        "username": "akunkuliahptrp@gmail.com",
+        "role": "masyarakat",
+        "status": "failed",
+        "ip_hash": "984f37f5addc3dbda1cc33ef17902e21c72cb2309c4e3b117db8dd860ee160ec",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-06-01T03:36:35-04:00"
+    },
+    {
+        "username": "Nafsika",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "984f37f5addc3dbda1cc33ef17902e21c72cb2309c4e3b117db8dd860ee160ec",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-06-01T03:36:56-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "984f37f5addc3dbda1cc33ef17902e21c72cb2309c4e3b117db8dd860ee160ec",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-06-01T12:11:57-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "984f37f5addc3dbda1cc33ef17902e21c72cb2309c4e3b117db8dd860ee160ec",
+        "user_agent_hash": "2efe31d10f76c485332c7bf4dba8fe8272eb4cb7f5e35d544dc126eb3bf993be",
+        "created_at": "2026-06-01T12:11:58-04:00"
+    },
+    {
+        "username": "juna28",
+        "role": "admin",
+        "status": "success",
+        "ip_hash": "3368b19c6cdcf8cd1fde18644312878acdd1f6b0cde9c9f96a109566a688aca2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T18:55:29-04:00"
+    },
+    {
+        "username": "Tamu",
+        "role": "masyarakat",
+        "status": "guest_login",
+        "ip_hash": "c5ee0749e79e521ef6245aa914ce602036225d5bc7a7637c0289edf5a296c2a2",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T23:36:17-04:00"
+    },
+    {
+        "username": "Mrizkp14",
+        "role": "mahasiswa",
+        "status": "success",
+        "ip_hash": "9091874c97c3aaf85034b40b2b152f585573735a6b55b5c606ef1136c7da8985",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-01T23:37:59-04:00"
+    },
+    {
+        "username": "juna28",
+        "role": "admin",
+        "status": "success",
+        "ip_hash": "eb94aaf4492a21490e4da0bdf7455e3bea20fb60de3c0633427f4c32fc55b1e8",
+        "user_agent_hash": "9884896580bbd9285b8a0782ea7ae63de01ed5f471d1bab6202de0630c0399a3",
+        "created_at": "2026-06-02T17:03:49-04:00"
+    }
+]
