@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SIFORTA Desa Keden</title>
+  <meta name="description" content="Sistem Informasi Pertanahan Desa Keden versi statis untuk GitHub Pages." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    :root{
+      --green-900:#0d3320;--green-800:#164d30;--green-700:#1e6b3f;--green-600:#2a8a52;--green-500:#3aaa68;
+      --green-400:#5cc882;--green-300:#8ddba8;--green-100:#e0f5ea;--green-50:#f4fbf6;--gold:#c9a84c;
+      --text-dark:#10291a;--text-mid:#335a45;--text-muted:#5f7c6d;--surface:#fff;--surface-2:#f6faf7;
+      --border:rgba(42,138,82,.14);--shadow:0 18px 42px rgba(13,51,32,.10);--radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:'Plus Jakarta Sans',sans-serif;color:var(--text-dark);background:linear-gradient(180deg,#f4fbf6 0%,#edf6f0 100%)}
+    a{text-decoration:none;color:inherit}
+    .navbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 18px;background:rgba(13,51,32,.94);backdrop-filter:blur(12px);box-shadow:0 12px 24px rgba(0,0,0,.16)}
+    .brand{display:flex;align-items:center;gap:12px;min-width:0}
+    .brand img{width:48px;height:48px;object-fit:contain;border-radius:14px;background:rgba(255,255,255,.08);padding:5px}
+    .brand h1{font-size:16px;margin:0;color:#fff;line-height:1.2}
+    .brand span{display:block;font-size:11px;color:var(--green-300);font-weight:700;letter-spacing:.4px}
+    .nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px}
+    .nav-links a{padding:10px 14px;border-radius:12px;font-size:13px;font-weight:800;color:rgba(255,255,255,.76)}
+    .nav-links a:hover,.nav-links a.active{background:rgba(255,255,255,.10);color:#fff}
+    .page{max-width:1280px;margin:0 auto;padding:22px 18px 40px}
+    .hero{position:relative;overflow:hidden;border-radius:28px;min-height:520px;background:
+      linear-gradient(145deg,rgba(13,51,32,.92),rgba(30,107,63,.82)), url('img/perumahan_desa.jpg') center/cover no-repeat;
+      color:#fff;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr}
+    .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.25}
+    .hero-inner{position:relative;z-index:1;padding:44px 40px;display:flex;flex-direction:column;justify-content:center}
+    .badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.14);padding:7px 14px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--green-200, #d9f5e4)}
+    .badge-dot{width:8px;height:8px;border-radius:50%;background:var(--green-400)}
+    .hero h2{font-family:'Lora',serif;font-size:56px;line-height:1.06;margin:18px 0 16px}
+    .hero h2 em{font-style:normal;color:#f3d98d}
+    .hero p{max-width:720px;background:rgba(8,31,19,.28);border:1px solid rgba(255,255,255,.12);padding:16px 18px;border-radius:18px;line-height:1.75;color:rgba(255,255,255,.82)}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:999px;font-weight:800;font-size:13px;border:1px solid transparent;cursor:pointer}
+    .btn-primary{background:linear-gradient(90deg,var(--green-400),#9ae3b1);color:var(--green-900)}
+    .btn-secondary{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.16)}
+    .hero-side{position:relative;z-index:1;padding:34px 28px;display:flex;flex-direction:column;justify-content:flex-end}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .stat{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:18px}
+    .stat small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.9px;color:rgba(255,255,255,.62);font-weight:800}
+    .stat strong{display:block;margin-top:8px;font-family:'Lora',serif;font-size:28px;line-height:1;color:#fff}
+    .section{padding-top:28px}
+    .section-header{margin-bottom:16px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green-600);font-size:11px;font-weight:900;letter-spacing:1.3px;text-transform:uppercase}
+    .section h3{font-family:'Lora',serif;font-size:34px;line-height:1.15;color:var(--green-900);margin:8px 0 10px}
+    .section p.lead{max-width:860px;color:var(--text-muted);line-height:1.7}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .card{background:rgba(255,255,255,.92);border:1px solid var(--border);border-radius:24px;padding:22px;box-shadow:var(--shadow)}
+    .card-title{display:flex;align-items:center;gap:9px;color:var(--green-900);font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:14px}
+    .muted{color:var(--text-muted)}
+    .profile-hero,.info-hero{background:linear-gradient(145deg,var(--green-900),var(--green-700));color:#fff;border:none}
+    .profile-hero h4,.info-hero h4{font-size:40px;line-height:1.05;margin:12px 0 12px}
+    .profile-hero p,.info-hero p{color:rgba(255,255,255,.76);line-height:1.72}
+    .pill-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:800;color:#fff}
+    .metric{min-height:120px}
+    .metric .icon{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:14px;background:var(--green-100);font-size:20px}
+    .metric small{display:block;margin-top:12px;font-size:11px;color:var(--text-muted);font-weight:900;text-transform:uppercase;letter-spacing:.9px}
+    .metric strong{display:block;margin-top:6px;font-family:'Lora',serif;font-size:30px;line-height:1;color:var(--green-900)}
+    .boundary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .boundary-grid .item{padding:16px;border-radius:18px;background:var(--green-50);border:1px solid var(--border)}
+    .boundary-grid .item span{display:block;color:var(--green-600);font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:1px;margin-bottom:7px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+    .gallery figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--border);background:#fff}
+    .gallery img{width:100%;height:180px;object-fit:cover;display:block;background:linear-gradient(135deg,var(--green-100),#fbfffc)}
+    .gallery figcaption{padding:12px;font-size:12px;font-weight:800;color:var(--green-900)}
+    .gender-bar-wrap{display:flex;height:30px;border-radius:999px;overflow:hidden;background:var(--green-100);margin:24px 0 14px;border:1px solid var(--border)}
+    .gender-bar.male{background:linear-gradient(90deg,var(--green-900),var(--green-600))}
+    .gender-bar.female{background:linear-gradient(90deg,var(--green-400),#b8eeca)}
+    .gender-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;font-weight:800;color:var(--text-muted)}
+    .gender-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--green-700)}
+    .gender-legend span:nth-child(2) i{background:var(--green-300)}
+    .agama-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .agama-item{padding:14px;border-radius:18px;background:var(--green-50);border:1px solid var(--border)}
+    .agama-item-header{display:flex;justify-content:space-between;gap:8px;margin-bottom:6px}
+    .agama-name{font-weight:800;color:var(--text-dark)}
+    .agama-count{font-weight:800;color:var(--green-700)}
+    .agama-track{height:7px;border-radius:999px;background:#dff1e7;overflow:hidden}
+    .agama-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--green-600),var(--green-400))}
+    .map-shell{overflow:hidden;padding:0}
+    #map{width:100%;height:580px}
+    .map-note{padding:14px 18px;background:#f8fbf9;border-top:1px solid var(--border);font-size:13px;color:var(--text-muted);line-height:1.6}
+    .service-hero{background:linear-gradient(145deg,var(--green-900),var(--green-700));color:#fff;border:none}
+    .service-hero h4{font-size:40px;margin:14px 0 10px;line-height:1.08}
+    .service-hero p{color:rgba(255,255,255,.76);line-height:1.74}
+    .service-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+    .service-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .service-stat{padding:16px;border-radius:20px;background:#fff;border:1px solid var(--border)}
+    .service-stat small{display:block;font-size:11px;color:var(--text-muted);font-weight:900;text-transform:uppercase}
+    .service-stat strong{display:block;font-size:24px;font-family:'Lora',serif;color:var(--green-900);margin-top:6px}
+    .service-table{width:100%;border-collapse:collapse;font-size:13px}
+    .service-table th,.service-table td{padding:10px 12px;border-bottom:1px solid rgba(42,138,82,.10);text-align:left}
+    .service-table th{background:var(--green-50);color:var(--green-800);font-size:11px;text-transform:uppercase;letter-spacing:.8px}
+    .access-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .access-item{padding:16px;border-radius:18px;background:var(--green-50);border:1px solid var(--border)}
+    .access-item strong{display:block;margin-bottom:6px;color:var(--green-900)}
+    .access-item span{font-size:13px;color:var(--text-muted);line-height:1.6}
+    .team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .team-card{display:grid;grid-template-columns:112px 1fr;min-height:152px;border-radius:20px;overflow:hidden;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow)}
+    .team-photo{background:linear-gradient(145deg,var(--green-100),#f8fcf9);display:flex;align-items:center;justify-content:center;padding:6px}
+    .team-photo img{width:100%;height:100%;object-fit:cover;border-radius:0}
+    .team-placeholder{display:grid;place-items:center;width:100%;height:100%;font-size:28px;color:var(--green-700)}
+    .team-info{padding:14px}
+    .team-info strong{display:block;font-size:13px;line-height:1.35;margin-bottom:5px;color:var(--green-900)}
+    .team-info span{display:block;font-size:11px;line-height:1.5;color:var(--text-muted)}
+    .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .contact-list .row{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid rgba(42,138,82,.10)}
+    .contact-list .row:last-child{border-bottom:none}
+    .contact-list i{font-size:18px;color:var(--green-600)}
+    .contact-list strong{display:block;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);margin-bottom:4px}
+    .contact-list span,.contact-list a{font-size:14px;line-height:1.6;color:var(--text-dark)}
+    .contact-map{height:100%;min-height:300px;overflow:hidden;border-radius:18px;border:1px solid var(--border)}
+    .contact-map iframe{width:100%;height:100%;border:0}
+    .footer{margin-top:26px;padding:20px 0 0;color:var(--text-muted);font-size:12px;text-align:center}
+    .alert{padding:12px 14px;border-radius:16px;background:#fff7e5;border:1px solid #ecd9a5;color:#6f5b1e;font-size:13px;line-height:1.6}
+    @media (max-width:1100px){.hero{grid-template-columns:1fr}.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3,.grid-2,.contact-layout,.team-grid,.access-grid,.agama-grid{grid-template-columns:1fr}.gallery{grid-template-columns:repeat(2,1fr)}.team-card{grid-template-columns:96px 1fr}}
+    @media (max-width:760px){.navbar{position:sticky}.nav-links{justify-content:flex-start}.hero-inner,.hero-side,.card{padding:18px}.hero h2{font-size:38px}.section h3{font-size:28px}.gallery,.boundary-grid,.service-stats,.grid-4{grid-template-columns:1fr}.team-card{grid-template-columns:88px 1fr;min-height:132px}}
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <img src="img/Logo_siforta.png" alt="Logo SIFORTA" onerror="this.style.display='none'">
+      <div>
+        <h1>SIFORTA DESA KEDEN</h1>
+        <span>Kecamatan Pedan · Versi GitHub Pages</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#profil">Profil</a>
+      <a href="#infografis">Infografis</a>
+      <a href="#peta">Peta</a>
+      <a href="#layanan">Layanan Data</a>
+      <a href="#tentang">Tentang</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <section class="hero" id="home">
+      <video autoplay muted loop playsinline poster="img/perumahan_desa.jpg">
+        <source src="video/perumahan_desa.mp4" type="video/mp4">
+      </video>
+      <div class="hero-inner">
+        <div class="badge"><span class="badge-dot"></span> Sistem Informasi Pertanahan</div>
+        <h2>Selamat Datang di Website <em>SIFORTA</em> Desa Keden</h2>
+        <p>
+          Website ini berisi informasi profil desa, infografis kependudukan, dan peta pertanahan Desa Keden.
+          Halaman ini sudah diubah menjadi versi <strong>statis</strong> agar dapat berjalan di GitHub Pages.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#peta"><i class="ti ti-map-2"></i> Jelajahi Peta</a>
+          <a class="btn btn-secondary" href="#layanan"><i class="ti ti-database"></i> Layanan Data</a>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="stats">
+          <div class="stat"><small>Luas Wilayah</small><strong>133,79 Ha</strong></div>
+          <div class="stat"><small>Total Penduduk</small><strong>4.333 Jiwa</strong></div>
+          <div class="stat"><small>Kepala Keluarga</small><strong>1.633 KK</strong></div>
+          <div class="stat"><small>Tahun Data</small><strong>2025</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="profil">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-building-community"></i> Profil Desa</div>
+        <h3>Profil Desa Keden</h3>
+        <p class="lead">Nilai profil berikut dibuat statis dari data yang ada pada file PHP agar tetap tampil normal di GitHub Pages.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card profile-hero">
+          <div class="badge"><span class="badge-dot"></span> Data Profil Aktif</div>
+          <h4>Desa Keden, Kecamatan Pedan</h4>
+          <p>Informasi profil desa ditampilkan sebagai data statis: luas wilayah, jumlah penduduk, jumlah kepala keluarga, dan batas administratif.</p>
+          <div class="pill-row">
+            <div class="pill">Update data: 2025</div>
+            <div class="pill">Mode: Static GitHub Pages</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card metric"><div class="icon">🗺️</div><small>Luas Wilayah</small><strong>133,79</strong><span class="muted">Hektar</span></div>
+          <div class="card metric"><div class="icon">👥</div><small>Total Penduduk</small><strong>4.333</strong><span class="muted">Jiwa</span></div>
+          <div class="card metric"><div class="icon">🏠</div><small>Kepala Keluarga</small><strong>1.633</strong><span class="muted">KK</span></div>
+          <div class="card metric"><div class="icon">📅</div><small>Tahun Data</small><strong>2025</strong><span class="muted">Periode</span></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-border-corners"></i> Batas Administratif</div>
+          <div class="boundary-grid">
+            <div class="item"><span>Utara</span><strong>Desa Sobayan dan Tambakboyo</strong></div>
+            <div class="item"><span>Timur</span><strong>Desa Jetiswetan</strong></div>
+            <div class="item"><span>Selatan</span><strong>Desa Sumber, Kecamatan Trucuk</strong></div>
+            <div class="item"><span>Barat</span><strong>Desa Tambakboyo</strong></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-target-arrow"></i> Visi dan Misi Desa</div>
+          <p class="muted"><strong>Visi:</strong> Terwujudnya Desa Keden yang mandiri <strong>“MAJU, AMANAH, DAMAI, INOVATIF, RELIGIUS”</strong> dengan motto <strong>“Guyub Rukun Mbangun Desa”</strong>.</p>
+          <p class="muted" style="margin-bottom:8px;"><strong>Misi:</strong></p>
+          <ol class="muted" style="padding-left:18px; line-height:1.7;">
+            <li>Terwujudnya kehidupan masyarakat yang aman dan tenteram.</li>
+            <li>Mewujudkan tata kelola pemerintahan yang baik.</li>
+            <li>Mewujudkan peningkatan kualitas sumber daya manusia.</li>
+            <li>Mewujudkan peningkatan SDA di bidang pertanian.</li>
+            <li>Mewujudkan kemandirian perekonomian masyarakat.</li>
+            <li>Mewujudkan pembangunan yang terencana, merata, dan berkelanjutan.</li>
+            <li>Mewujudkan rasa persatuan, gotong royong, dan pemberdayaan karang taruna.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;">
+        <div class="card-title"><i class="ti ti-photo"></i> Galeri Dokumentasi</div>
+        <div class="gallery">
+          <figure><img src="img/dokumentasi_desa_keden_1.jpg" alt="Dokumentasi 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><div class="team-placeholder" style="display:none; height:180px;">Foto 1 belum tersedia</div><figcaption>Dokumentasi Desa Keden 1</figcaption></figure>
+          <figure><img src="img/dokumentasi_desa_keden_2.jpg" alt="Dokumentasi 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><div class="team-placeholder" style="display:none; height:180px;">Foto 2 belum tersedia</div><figcaption>Dokumentasi Desa Keden 2</figcaption></figure>
+          <figure><img src="img/dokumentasi_desa_keden_3.jpg" alt="Dokumentasi 3" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"><div class="team-placeholder" style="display:none; height:180px;">Foto 3 belum tersedia</div><figcaption>Dokumentasi Desa Keden 3</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="infografis">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-chart-pie"></i> Infografis Desa</div>
+        <h3>Infografis Kependudukan Desa Keden</h3>
+        <p class="lead">Data jenis kelamin dan agama di bawah ini dibuat statis sesuai isi data default yang ditemukan pada file sumber.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card info-hero">
+          <div class="badge"><span class="badge-dot"></span> Data Kependudukan</div>
+          <h4>4.333 Jiwa</h4>
+          <p>Total penduduk Desa Keden berdasarkan data aktif tahun <strong>2025</strong>.</p>
+          <div class="pill-row">
+            <div class="pill">Laki-laki: 2.129</div>
+            <div class="pill">Perempuan: 2.204</div>
+            <div class="pill">KK: 1.633</div>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card metric"><div class="icon">👪</div><small>Kepala Keluarga</small><strong>1.633</strong><span class="muted">KK</span></div>
+          <div class="card metric"><div class="icon">👨</div><small>Laki-laki</small><strong>2.129</strong><span class="muted">49,1%</span></div>
+          <div class="card metric"><div class="icon">👩</div><small>Perempuan</small><strong>2.204</strong><span class="muted">50,9%</span></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-donut"></i> Persentase Jenis Kelamin</div>
+          <div class="gender-bar-wrap">
+            <div class="gender-bar male" style="width:49.1%"></div>
+            <div class="gender-bar female" style="width:50.9%"></div>
+          </div>
+          <div class="gender-legend">
+            <span><i></i> Laki-laki 49,1%</span>
+            <span><i></i> Perempuan 50,9%</span>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-bar"></i> Distribusi Berdasarkan Agama</div>
+          <div class="agama-grid" id="agamaGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="peta">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-map-2"></i> Peta Desa</div>
+        <h3>Peta Desa Keden</h3>
+        <p class="lead">Popup atribut, login, dan proxy PHP telah dinonaktifkan agar halaman berjalan di GitHub Pages. Peta tetap menampilkan basemap OSM dan akan mencoba membaca file GeoJSON lokal jika tersedia.</p>
+      </div>
+      <div class="card map-shell">
+        <div id="map"></div>
+        <div class="map-note" id="mapStatus">Memuat peta dan mencoba membaca berkas GeoJSON dari folder <strong>data/</strong>...</div>
+      </div>
+    </section>
+
+    <section class="section" id="layanan">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-database"></i> Layanan Data</div>
+        <h3>Layanan Data Pertanahan Desa Keden</h3>
+        <p class="lead">Fitur backend berbasis PHP telah diubah menjadi informasi statis. Tombol berikut aman dipakai di GitHub Pages karena hanya membuka tautan biasa.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card service-hero">
+          <div class="badge"><span class="badge-dot"></span> Layanan aktif</div>
+          <h4>Analisis dan akses data pertanahan dalam satu panel</h4>
+          <p>Ringkasan bidang, status hak, penggunaan lahan, serta informasi akses pengguna tetap ditampilkan agar alur layanan mudah dibaca pada versi statis.</p>
+          <div class="service-actions">
+            <a class="btn btn-primary" href="https://drive.google.com/drive/folders/1hRGLJ0HfssKpht2zdgZtnWpXhEq6GrV-?usp=sharing" target="_blank" rel="noopener"><i class="ti ti-download"></i> Download Data</a>
+            <a class="btn btn-secondary" href="https://drive.google.com/drive/folders/1cOD45QeK1JE1FB1Wtjapr31sm0pxr9Lo?usp=sharing" target="_blank" rel="noopener"><i class="ti ti-upload"></i> Tambah / Update Data</a>
+          </div>
+        </div>
+        <div class="service-stats">
+          <div class="service-stat"><small>Total Bidang</small><strong id="analysisPersilTotal">-</strong><span class="muted">Dihitung dari GeoJSON jika ditemukan</span></div>
+          <div class="service-stat"><small>Objek Lahan</small><strong id="analysisPLTotal">-</strong><span class="muted">Dihitung dari GeoJSON jika ditemukan</span></div>
+          <div class="service-stat"><small>Status Dominan</small><strong id="analysisHakDominan">-</strong><span class="muted">Dihitung otomatis</span></div>
+          <div class="service-stat"><small>Tahun Aktif</small><strong>2025</strong><span class="muted">Periode data</span></div>
+        </div>
+      </div>
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-chart-bar"></i> Ringkasan Status Hak</div>
+          <table class="service-table">
+            <thead><tr><th>Status Hak</th><th>Jumlah</th><th>Catatan</th></tr></thead>
+            <tbody id="analysisHakTable">
+              <tr><td colspan="3">Menunggu data GeoJSON...</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-user-shield"></i> Hak Akses Pengguna</div>
+          <div class="access-grid">
+            <div class="access-item"><strong>Tamu / Masyarakat</strong><span>Informasi umum dan lihat peta versi statis.</span></div>
+            <div class="access-item"><strong>Mahasiswa / Peneliti</strong><span>Informasi umum, peta, dan tautan download data.</span></div>
+            <div class="access-item"><strong>Instansi</strong><span>Informasi umum, peta, download, dan tautan upload/update data.</span></div>
+            <div class="access-item"><strong>Admin</strong><span>Pada versi GitHub Pages hanya sebagai informasi. Backend admin tidak aktif.</span></div>
+          </div>
+          <div class="alert" style="margin-top:14px;">Catatan: Login, session, simpan feedback, dan update file berbasis PHP telah dinonaktifkan pada versi GitHub Pages.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tentang">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-info-circle"></i> Tentang</div>
+        <h3>Tentang SIFORTA</h3>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title"><i class="ti ti-info-square-rounded"></i> Penjelasan Sistem</div>
+          <p class="muted"><strong>SIFORTA</strong> merupakan Sistem Informasi Pertanahan Desa Keden yang dikembangkan untuk menampilkan profil desa, infografis kependudukan, dan peta pertanahan dalam satu platform digital.</p>
+          <p class="muted">Pada versi GitHub Pages ini, halaman telah diubah menjadi statis agar dapat dipublikasikan gratis. Tampilan utama tetap dipertahankan, sementara fitur backend PHP seperti login, session, kritik-saran, serta proxy GeoServer dinonaktifkan.</p>
+          <p class="muted"><strong>Makna tema warna:</strong> hijau tua menampilkan kesan resmi, aman, dan tepercaya. Hijau terang menggambarkan keterbukaan informasi dan inovasi digital.</p>
+        </div>
+        <div class="card">
+          <div class="card-title"><i class="ti ti-users-group"></i> Anggota Kelompok</div>
+          <div class="team-grid" id="teamGrid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="kontak">
+      <div class="section-header">
+        <div class="eyebrow"><i class="ti ti-address-book"></i> Kontak</div>
+        <h3>Hubungi Kami</h3>
+      </div>
+      <div class="contact-layout">
+        <div class="card contact-list">
+          <div class="row"><i class="ti ti-map-pin"></i><div><strong>Alamat</strong><span>Dusun 2, Desa Keden, Kecamatan Pedan, Kabupaten Klaten, Provinsi Jawa Tengah, 57468</span></div></div>
+          <div class="row"><i class="ti ti-phone"></i><div><strong>Telepon</strong><span>081328080645</span></div></div>
+          <div class="row"><i class="ti ti-brand-instagram"></i><div><strong>Instagram</strong><span>@journeypdan_</span></div></div>
+          <div class="row"><i class="ti ti-book"></i><div><strong>Panduan Penggunaan</strong><a href="https://heyzine.com/flip-book/a199852d59.html" target="_blank" rel="noopener">Buka panduan SIFORTA</a></div></div>
+        </div>
+        <div class="card" style="padding:16px;">
+          <div class="contact-map">
+            <iframe title="Peta Lokasi Kantor Desa Keden" src="https://www.openstreetmap.org/export/embed.html?bbox=110.699294%2C-7.705790%2C110.705294%2C-7.699790&amp;layer=mapnik&amp;marker=-7.702790%2C110.702294" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+      </div>
+      <div class="footer">© 2026 Kelompok 3 VTR-C PTRP 2023 · SIFORTA Desa Keden · Versi statis GitHub Pages</div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const agamaData = {Islam:3998, Kristen:227, Katolik:103, Hindu:5, Budha:0, Konghucu:0};
+    const totalPenduduk = 4333;
+    const teamMembers = [
+      ['Damaras Junaidi','40030623620015','Team Leader, ide gagasan, dan pembuat website'],
+      ['Nafsika Adrian Ningrum','40030623620007','Design WebGIS, ide konsep WebGIS, Pengembang WebGIS'],
+      ['Shavita Rilla Saddang I','40030623630053','Data Profil'],
+      ['Mohamad Rizky Prianggada','40030623630065','Data Spasial, Pengembang WebGIS'],
+      ['Malika Alifia','40030623650085','Data Infografis dan Tentang SIFORTA'],
+      ['Muhammad Kharis Alfarizi','40030623650091','Data Spasial, Dokumentasi'],
+      ['Gabriella Anastasya C','40030623650131','Design WebGIS, Pengembang WebGIS'],
+      ['Miladia Dwi Hanun Khaerani','40030623650135','Info Kontak, Saran Masukan']
+    ];
+
+    function renderAgama(){
+      const order = ['Islam','Kristen','Katolik','Hindu','Budha','Konghucu'];
+      const grid = document.getElementById('agamaGrid');
+      grid.innerHTML = '';
+      order.forEach(key => {
+        const val = Number(agamaData[key] || 0);
+        const pct = totalPenduduk ? Math.max(2, Math.round((val/totalPenduduk)*100)) : 0;
+        grid.insertAdjacentHTML('beforeend', `
+          <div class="agama-item">
+            <div class="agama-item-header">
+              <div class="agama-name">${key}</div>
+              <div class="agama-count">${val.toLocaleString('id-ID')}</div>
+            </div>
+            <div class="agama-track"><div class="agama-fill" style="width:${val === 0 ? 0 : pct}%"></div></div>
+          </div>
+        `);
+      });
+    }
+
+    function slugify(text){
+      return text.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/^_|_$/g,'');
+    }
+
+    function renderTeam(){
+      const grid = document.getElementById('teamGrid');
+      grid.innerHTML = '';
+      teamMembers.forEach(([name, nim, job]) => {
+        const slug = slugify(name);
+        const candidates = [
+          `img/${name}.jpg`,`img/${name}.jpeg`,`img/${name}.png`,
+          `img/${slug}.jpg`,`img/${slug}.jpeg`,`img/${slug}.png`,
+          `img/anggota/${name}.jpg`,`img/anggota/${name}.jpeg`,`img/anggota/${name}.png`,
+          `img/anggota/${slug}.jpg`,`img/anggota/${slug}.jpeg`,`img/anggota/${slug}.png`
+        ];
+        const card = document.createElement('div');
+        card.className = 'team-card';
+        card.innerHTML = `
+          <div class="team-photo">
+            <img alt="Foto ${name}" style="display:none;">
+            <div class="team-placeholder">👤</div>
+          </div>
+          <div class="team-info">
+            <strong>${name}</strong>
+            <span>NIM: ${nim}</span>
+            <span>Jobdesk: ${job}</span>
+          </div>
+        `;
+        const img = card.querySelector('img');
+        const placeholder = card.querySelector('.team-placeholder');
+        let idx = 0;
+        const loadNext = () => {
+          if (idx >= candidates.length) { img.remove(); placeholder.style.display = 'grid'; return; }
+          img.src = candidates[idx++];
+        };
+        img.onload = () => { img.style.display = 'block'; placeholder.style.display = 'none'; };
+        img.onerror = loadNext;
+        loadNext();
+        grid.appendChild(card);
+      });
+    }
+
+    const map = L.map('map').setView([-7.70279, 110.702294], 16);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 20,
+      attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+    L.marker([-7.70279, 110.702294]).addTo(map).bindPopup('Perkiraan lokasi Kantor Desa Keden');
+
+    const mapStatus = document.getElementById('mapStatus');
+    const geoCandidates = [
+      'data/desa_keden.geojson','data/bidang_tanah.geojson','data/persil.geojson','data/persiltanah.geojson',
+      'data/penggunaan_lahan.geojson','data/lahan.geojson','data/pertanahan.geojson','data/wilayah.geojson'
+    ];
+
+    let loadedLayers = 0;
+    let loadedFeatureCount = 0;
+    const hakCounts = {};
+    const landCounts = {};
+
+    function updateAnalysis(){
+      document.getElementById('analysisPersilTotal').textContent = loadedFeatureCount ? loadedFeatureCount.toLocaleString('id-ID') : '-';
+      document.getElementById('analysisPLTotal').textContent = Object.keys(landCounts).length || '-';
+      const dominantHak = Object.entries(hakCounts).sort((a,b) => b[1]-a[1])[0];
+      document.getElementById('analysisHakDominan').textContent = dominantHak ? dominantHak[0] : '-';
+
+      const tbody = document.getElementById('analysisHakTable');
+      if (!Object.keys(hakCounts).length) {
+        tbody.innerHTML = '<tr><td colspan="3">Belum ada atribut status hak yang terbaca.</td></tr>';
+      } else {
+        const total = Object.values(hakCounts).reduce((a,b)=>a+b,0);
+        tbody.innerHTML = Object.entries(hakCounts).sort((a,b)=>b[1]-a[1]).map(([k,v]) =>
+          `<tr><td>${k}</td><td>${v.toLocaleString('id-ID')}</td><td>${((v/total)*100).toFixed(1)}%</td></tr>`).join('');
+      }
+    }
+
+    function styleFeature(feature){
+      const props = feature.properties || {};
+      const kategori = String(props.keterangan || props.status_hak || props.hak || '').toLowerCase();
+      let color = '#2a8a52';
+      if (kategori.includes('hak milik')) color = '#0f6a3e';
+      else if (kategori.includes('girik')) color = '#c9a84c';
+      else if (kategori.includes('kas desa')) color = '#3aaa68';
+      else if (kategori.includes('pemerintah')) color = '#4a90e2';
+      return {color, weight:1.4, fillColor:color, fillOpacity:0.26};
+    }
+
+    function onEachFeature(feature, layer){
+      const props = feature.properties || {};
+      loadedFeatureCount += 1;
+      const hak = props.status_hak || props.hak || props.keterangan || props.Status_Hak || props.STATUS_HAK;
+      const pl = props.penggunaan_lahan || props.guna_lahan || props.landuse || props.PENGGUNAAN || props.Jenis;
+      if (hak) hakCounts[String(hak).trim()] = (hakCounts[String(hak).trim()] || 0) + 1;
+      if (pl) landCounts[String(pl).trim()] = (landCounts[String(pl).trim()] || 0) + 1;
+      const show = Object.entries(props).slice(0,12)
+        .map(([k,v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join('');
+      if (show) layer.bindPopup(`<div style="min-width:220px"><strong>Informasi Atribut</strong><table style="width:100%;border-collapse:collapse;margin-top:8px;font-size:12px">${show}</table></div>`);
+    }
+
+    async function tryLoadGeoJson(path){
+      try{
+        const res = await fetch(path, {cache:'no-store'});
+        if (!res.ok) return false;
+        const data = await res.json();
+        if (!data || data.type !== 'FeatureCollection') return false;
+        const layer = L.geoJSON(data, {style:styleFeature, onEachFeature:onEachFeature}).addTo(map);
+        loadedLayers += 1;
+        if (loadedLayers === 1) {
+          try { map.fitBounds(layer.getBounds(), {padding:[24,24]}); } catch(e) {}
+        }
+        return true;
+      }catch(err){ return false; }
+    }
+
+    async function loadGeoCandidates(){
+      for (const path of geoCandidates){
+        await tryLoadGeoJson(path);
+      }
+      updateAnalysis();
+      if (loadedLayers > 0) {
+        mapStatus.innerHTML = `Berhasil memuat <strong>${loadedLayers}</strong> layer GeoJSON lokal. Popup atribut aktif untuk fitur yang memiliki properties.`;
+      } else {
+        mapStatus.innerHTML = 'Belum ditemukan file GeoJSON yang cocok di folder <strong>data/</strong>. Basemap tetap tampil normal. Jika kamu punya file GeoJSON, simpan di folder data/ dengan nama umum seperti <code>persil.geojson</code> atau <code>bidang_tanah.geojson</code>.';
+      }
+    }
+
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.nav-links a').forEach(x => x.classList.remove('active'));
+        a.classList.add('active');
+      });
+    });
+
+    renderAgama();
+    renderTeam();
+    loadGeoCandidates();
+  </script>
+</body>
+</html>

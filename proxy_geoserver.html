@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proxy GeoServer Dinonaktifkan</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;background:#f4fbf6;color:#12301d;margin:0;padding:28px;line-height:1.7}
+    .box{max-width:860px;margin:0 auto;background:#fff;border:1px solid #d7eadc;border-radius:18px;padding:26px;box-shadow:0 10px 24px rgba(0,0,0,.06)}
+    h1{margin-top:0;color:#164d30}
+    code{background:#eef7f1;padding:2px 6px;border-radius:6px}
+    .note{padding:14px 16px;border-radius:14px;background:#fff7e5;border:1px solid #ecd9a5;color:#6f5b1e}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>proxy_geoserver.html</h1>
+    <p>File ini dibuat sebagai pengganti statis dari <code>proxy_geoserver.php</code>.</p>
+    <div class="note">
+      GitHub Pages <strong>tidak menjalankan PHP</strong>, jadi fungsi proxy ke GeoServer tidak bisa dipakai di hosting GitHub Pages.
+    </div>
+    <p><strong>Saran penggunaan:</strong></p>
+    <ol>
+      <li>Jika layer WMS bersifat publik, panggil URL WMS langsung dari JavaScript/Leaflet tanpa proxy PHP.</li>
+      <li>Jika perlu proxy, jalankan file aslinya di hosting yang mendukung PHP (misalnya Render, shared hosting, atau server lokal).</li>
+      <li>Untuk versi GitHub Pages, lebih aman memakai <code>GeoJSON</code> lokal di folder <code>data/</code>.</li>
+    </ol>
+  </div>
+</body>
+</html>
